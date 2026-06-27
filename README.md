@@ -58,21 +58,3 @@ python dummy_agent/client.py
 ```
 
 The client will print the resolved agent card and then stream events returned by the server.
-
-**Troubleshooting**
-- `no compatible transports found.`: your `AgentCard` must include `supported_interfaces` describing at least one supported transport (e.g. JSON-RPC). We added an `AgentInterface` with `protocol_binding=TransportProtocol.JSONRPC` in `dummy_agent/__main__.py`.
-- `.well-known/agent-card.json` returns old output: stop and restart the server so it loads the updated `AgentCard` object.
-- Import errors (e.g. `new_agent_text_message`): the SDK exposes helpers in different modules depending on version — prefer `a2a.helpers.new_text_message`, `SendMessageRequest`, `Part(text=...)`, and `Role.ROLE_USER` for this project.
-
-**What I changed while preparing this README**
-- Ensured `dummy_agent/__main__.py` constructs `AgentCard` with `supported_interfaces` so clients can detect transports.
-- Adjusted `dummy_agent/client.py` to use `TransportProtocol.JSONRPC`, `Role.ROLE_USER`, and send a `SendMessageRequest`.
-- Fixed `dummy_agent/agent_executor.py` to use `a2a.helpers.new_text_message` (if needed in your copy).
-- Added a `.gitignore` with typical Python and editor ignores.
-
- - **Next steps I can help with**
-  - Add a `requirements.txt` or pin versions in `pyproject.toml`.
-  - Add a small automated test that starts the server then runs the client.
-  - Commit these changes and create a GitHub repo release.
-
-If you want any of the next steps, tell me which one to do next and I’ll proceed.
